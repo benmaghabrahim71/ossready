@@ -1,0 +1,23 @@
+name: ossready
+description: Audit your repository for open-source community health (README, LICENSE, CI, security policy, templates) and fail below a score.
+author: ossready contributors
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  min-score:
+    description: Fail the job if the score is below this number
+    default: "70"
+  path:
+    description: Directory to audit
+    default: "."
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - run: pip install ossready
+      shell: bash
+    - run: ossready "${{ inputs.path }}" --min-score "${{ inputs.min-score }}"
+      shell: bash
